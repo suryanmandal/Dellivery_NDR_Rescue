@@ -4,7 +4,7 @@
 
 ## 1. What has been completed
 
-All build phases completed on **2026-12-27** (pilot submission day); deployment in progress at time of writing.
+All build phases completed on **2026-12-27** (pilot submission day); deployed and live-verified the same day.
 
 | Phase | Status | Date | Notes |
 |---|---|---|---|
@@ -14,19 +14,19 @@ All build phases completed on **2026-12-27** (pilot submission day); deployment 
 | 4 — Write-back & timeline | ✅ Completed | 2026-12-27 | Outcome → TMS mapping (reschedule, address, prepaid, RTO, opt-out); append-only per-shipment timeline in `lib/store.js` |
 | 5 — Ops console | ✅ Completed | 2026-12-27 | Live list + filters, conversation view, human takeover, metrics (contacted, resolved, rescued %, time-to-resolve) |
 | 6 — Safety & eval hooks | ✅ Completed | 2026-12-27 | PII masking, no refund/discount promises, `STOP` opt-out; eval hooks exact per contract, gated by `EVAL_HOOKS_ENABLED` |
-| 7 — Eval harness, tests, deployment | 🔄 In progress | 2026-12-27 | Eval harness (`scripts/eval.js`) and `node:test` suite written; **live deployment + final verification on the deployed URL in progress** — mandatory items count only when working live |
+| 7 — Eval harness, tests, deployment | ✅ Completed | 2026-12-27 | Eval 300/300, tests 13/13; deployed to Vercel (https://dellivery-ndr-rescue-six-topaz.vercel.app/), eval hooks verified live against a fresh TMS tenant |
 
 **Docs completed 2026-12-27:** `Requirement/` (PRD, Architecture, Rules, Phases, Design, Memory), `docs/discovery.md` (M1), `README.md`, `.env.example`.
 
 **Key decisions (don't relitigate without updating Rules.md):** deterministic agent, no LLM key, PII never leaves the system; polling over webhook; idempotency + verify-after-write over blind retries; zero runtime dependencies; white professional UI.
 
-**Still open:** confirm live URL in README, re-verify M1–M6 on the deployment, eval harness run: **300/300 = 100%**, ₹0.00/rescued; unit tests 13/13; live TMS sandbox flow verified end-to-end (Hinglish re-attempt written once, duplicate slot deduped).
+**Still open:** walkthrough preparation (scoping trade-offs, wrong-reschedule role-play, week-1 metrics); eval harness run: **300/300 = 100%**, ₹0.00/rescued; unit tests 13/13; live TMS sandbox flow verified end-to-end (Hinglish re-attempt written once, duplicate slot deduped).
 
 ## 2. Which file is currently being worked on
 
-- **Currently:** deployment configuration + live verification (`vercel.json`, environment variables on Vercel, README live-URL line).
+- **Currently:** submission + walkthrough prep. Live URL is in README; deployment auto-updates on push to `main`.
 - **Last touched:** `Requirement/*`, `docs/discovery.md`, `README.md`, `.env.example` (2026-12-27).
-- **Next:** paste live URL into README, run eval hooks against the deployment, log results below.
+- **Next:** submit live link + repo link; rehearse walkthrough answers.
 
 ## How to update this file
 
@@ -45,3 +45,4 @@ All build phases completed on **2026-12-27** (pilot submission day); deployment 
 | 2026-12-27 | Eval harness + tests written; deployment started | `npm test` 13/13 |
 | 2026-12-27 | Eval harness vs 300 sample conversations | **300/300 = 100%** outcome accuracy, ₹0.00/rescued |
 | 2026-12-27 | Live TMS sandbox end-to-end: eval hook → Hinglish reply → re-attempt write-back | TMS status `REATTEMPT_SCHEDULED`, single timeline event, duplicate slot deduped |
+| 2026-12-27 | Deployed to Vercel; live verification of console + eval hooks | `/api/health` ok, eval flow wrote `REATTEMPT_SCHEDULED` to TMS, <1s/turn |

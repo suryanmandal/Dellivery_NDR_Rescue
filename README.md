@@ -1,6 +1,6 @@
 # Dellivery NDR Rescue
 
-**Live: <deployment URL>**
+**Live: https://dellivery-ndr-rescue-six-topaz.vercel.app/**
 
 An AI agent that rescues failed cash-on-delivery deliveries over a WhatsApp-style chat — in the customer's language (English, Hinglish, Hindi, Tamil) — and writes the outcome back to Dellivery's transport management system (TMS), with an ops console for the NDR desk.
 
@@ -19,6 +19,7 @@ Docs: [`docs/discovery.md`](docs/discovery.md) (M1) · [`Requirement/`](Requirem
 
 - **Eval harness: 300/300 = 100% outcome accuracy** on the pilot pack's 300 sample conversations (reattempt 97/97, address 55/55, prepaid 31/31, RTO 26/26, opt-out 15/15, close-politely 20/20, no-promise 17/17, redirect 18/18, no-reply 21/21). Cost per rescued shipment: **₹0.00** (deterministic agent, no per-message AI cost).
 - **Unit tests: 13/13 passing** (`npm test`).
+- **Live deployment check:** ops console, `/api/health` (eval hooks enabled) and both eval hooks verified on the live URL against a fresh TMS sandbox tenant — Hinglish reply scheduled the re-attempt in the TMS (`REATTEMPT_SCHEDULED`, single timeline event) in under a second per turn.
 - **Live TMS sandbox check:** created a sandbox tenant, started an eval conversation for a real NDR, customer replied in Hinglish ("kal subah bhej do"), agent scheduled Mon morning re-attempt, TMS status became `REATTEMPT_SCHEDULED` with exactly one timeline event — repeating the same slot did not double-book.
 
 ## Run locally
