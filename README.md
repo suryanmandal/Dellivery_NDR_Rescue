@@ -93,3 +93,43 @@ node scripts/eval.js <path-to-sample_conversations.jsonl>   # G1: outcome accura
 ## Week-1 rollout metrics
 
 RTO rate (target 31% → <24%) and rescue % vs a holdout; re-attempt success by slot (>70%); time NDR→contact (<30 min) and median NDR→resolved (<2 h); reply rate by language and failure reason; human-takeover rate and reasons; opt-out rate; duplicate write-backs (must stay 0); ₹ cost per rescued shipment vs the ₹150–200 RTO cost. Reviewed daily with ops before widening beyond pilot brands.
+
+## Test access (no login needed)
+
+- **Ops console:** open the live link — demo shipments load instantly. Pick a
+  shipment, **Start conversation**, then reply as the customer (quick-reply chips
+  included) to watch the agent work in English/Hinglish/Hindi/Tamil.
+- **Live TMS data:** create a sandbox key with
+  `POST https://d2fx6o52qv8n2b.cloudfront.net/v1/sandbox/tenants {"name":"you"}`,
+  paste the returned `api_key` into the console header, and **Load live NDRs**.
+- **Eval hooks:** `POST /api/eval/conversations {"awb","tms_api_key"}` →
+  `{conversation_id, messages:[{text}]}`; then
+  `POST /api/eval/conversations/{id}/messages {"text"}` → `{messages:[{text}]}`.
+  Enabled with `EVAL_HOOKS_ENABLED=true` (set on the deployment).
+
+## Feature status
+
+| Requirement | Status |
+|---|---|
+| M1 Discovery note (`docs/discovery.md`) | ✅ Done |
+| M2 TMS client: retries/backoff, rate limit, pagination, idempotent write-backs | ✅ Done, live-verified |
+| M3 Multilingual agent, structured outcomes, confirm-back, one reminder, polite close | ✅ Done, 300/300 samples |
+| M4 Write-back + per-shipment timeline | ✅ Done, live-verified |
+| M5 Ops console: filters, conversation view, human takeover, metrics | ✅ Done |
+| M6 Safety: PII masking, no false promises, STOP opt-out | ✅ Done |
+| G1 Eval harness + ₹ cost per rescued shipment | ✅ 300/300, ₹0.00 |
+| G2 Per-brand config (tone, allowed actions, languages) | ✅ Done |
+| Bonus: pincode serviceability check; Hindi/Tamil script replies | ✅ Done |
+| Bonus: outbound voice call | ⏳ Not built (next step) |
+
+## AI usage log
+
+- Built with AI assistance (Muse) for code generation, documentation, and
+  verification, under the builder's direction: requirements, repo, design bar
+  (clean white professional UI), and deployment were specified by the builder.
+- The shipped agent itself uses **no third-party AI/LLM at runtime** — it is
+  deterministic, so customer PII never leaves the system and every reply is
+  auditable. AI tools were used to build and test it, not to talk to customers.
+- Verification was run, not assumed: eval harness (300/300), unit tests (13/13),
+  and live TMS sandbox + live deployment checks are recorded above and in
+  `Requirement/Memory.md`.
